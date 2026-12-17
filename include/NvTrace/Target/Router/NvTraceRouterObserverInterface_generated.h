@@ -323,7 +323,6 @@ inline ::flatbuffers::Offset<ProcessFilter> CreateProcessFilterDirect(
 /// OS-reachable GPUs, named as a range of the carrying message's object identifiers (one per GPU). The Router resolves
 /// them to UUIDs itself and intersects with the security policy. Re-sending only adds to what the client already proved,
 /// as access is never revoked; objects that become visible arrive as created notifications, parent before child.
-/// Linux only for now: Windows exposes no per-GPU OS object to prove access with, so the policy alone confines a session.
 struct DeclareAccessibleGpusRequest FLATBUFFERS_FINAL_CLASS : private ::flatbuffers::Table {
   typedef DeclareAccessibleGpusRequestBuilder Builder;
   enum FlatBuffersVTableOffset FLATBUFFERS_VTABLE_UNDERLYING_TYPE {

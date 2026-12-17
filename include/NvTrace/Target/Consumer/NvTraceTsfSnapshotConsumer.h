@@ -2013,7 +2013,7 @@ namespace nv::trace {
                 ConsumeThreadEventIdentifier signaledIdentifier;
                 if (!m_consumeThreadWaitMultiplexer.Wait(signaledIdentifier))
                 {
-                    NVTRACE_LOG_ERR(50, "ConsumeLoop: WaitMultiplexer::Wait returned false (see preceding WaitMultiplexer log for errno or Win32 error).");
+                    NVTRACE_LOG_ERR(50, "ConsumeLoop: WaitMultiplexer::Wait returned false (see preceding WaitMultiplexer log for the error code).");
                     return;
                 }
 
@@ -2107,7 +2107,7 @@ namespace nv::trace {
                 SnapshotThreadEventIdentifier signaledIdentifier;
                 if (!m_snapshotThreadWaitMultiplexer.Wait(signaledIdentifier))
                 {
-                    NVTRACE_LOG_ERR(50, "SnapshotLoop: WaitMultiplexer::Wait returned false (see preceding WaitMultiplexer log for errno or Win32 error).");
+                    NVTRACE_LOG_ERR(50, "SnapshotLoop: WaitMultiplexer::Wait returned false (see preceding WaitMultiplexer log for the error code).");
                     return;
                 }
 

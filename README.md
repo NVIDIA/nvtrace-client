@@ -29,7 +29,7 @@ Use `StreamingConsumer` for:
 - extended sessions where data should be written incrementally;
 - continuous monitoring that persists all observed data.
 
-Use `SnapshotConsumer` for:
+Use `TsfSnapshotConsumer` for:
 
 - flight-recorder and lookback profiling;
 - anomaly-triggered capture;
@@ -57,7 +57,7 @@ An analysis window can be narrower than its source observation window. Events re
 ### Snapshot
 
 1. The service and observers run continuously.
-2. `SnapshotConsumer` retains a bounded rolling history.
+2. `TsfSnapshotConsumer` retains a bounded rolling history.
 3. A trigger selects the requested lookback and optional future interval.
 4. The consumer writes that interval as a new Trace Stream Database.
 5. An offline exporter converts the snapshot database.

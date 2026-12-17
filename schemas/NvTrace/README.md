@@ -37,6 +37,7 @@ for schema in "${SCHEMA_DIR}"/*.fbs; do
     esac
 
     "${FLATC}" --no-warnings --cpp \
+        --include-prefix NvTrace/Target \
         -I "${SCHEMA_DIR}" \
         -o "${output_dir}" \
         "${schema}"
@@ -53,7 +54,7 @@ grep -rlzP \
     tr '\0' '\n'
 ```
 
-Keep each generated header in its existing output directory because generated headers include sibling files by filename. A newer `flatc` alone is insufficient: the generated headers and runtime headers must use the same version, and a changed generated C++ API can require corresponding client-source changes. No general supported FlatBuffers version range has been established.
+Keep each generated header in its existing output directory. Generated headers include each other by their path under `nvtrace-client/include`. A newer `flatc` alone is insufficient: the generated headers and runtime headers must use the same version, and a changed generated C++ API can require corresponding client-source changes. No general supported FlatBuffers version range has been established.
 
 ## Compatibility
 

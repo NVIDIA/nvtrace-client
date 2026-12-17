@@ -1493,7 +1493,7 @@ namespace nv::trace {
                 EventIdentifier signaledIdentifier;
                 if (!m_waitMultiplexer.Wait(signaledIdentifier))
                 {
-                    NVTRACE_LOG_ERR(50, "ConsumeLoop: WaitMultiplexer::Wait returned false (see preceding WaitMultiplexer log for errno or Win32 error).");
+                    NVTRACE_LOG_ERR(50, "ConsumeLoop: WaitMultiplexer::Wait returned false (see preceding WaitMultiplexer log for the error code).");
                     return;
                 }
 

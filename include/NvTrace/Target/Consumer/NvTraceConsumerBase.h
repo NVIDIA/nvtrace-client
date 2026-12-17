@@ -55,11 +55,11 @@ namespace nv::trace {
     /// at ProcessCreated-notification receipt, while the process is registered and alive -- reading
     /// later (e.g. at snapshot export) risks the PID being reused by then. The PID is only
     /// meaningful in the namespace where it was resolved, so before trusting the readlink the
-    /// process's PID-namespace identity -- the (st_dev, st_ino) of /proc/<pid>/ns/pid, same
-    /// convention as IpcServer::GetClientPidNamespaceId -- must match the identity captured at
-    /// registration. That rejects a consumer sitting in a different PID namespace, where `pid`
+    /// process's PID-namespace identity -- the (st_dev, st_ino) of /proc/<pid>/ns/pid --
+    /// must match the identity captured at registration.
+    /// That rejects a consumer sitting in a different PID namespace, where `pid`
     /// would name an unrelated process. Returns "" when the process is gone, unreadable,
-    /// mismatched, or on Windows.
+    /// or mismatched.
     inline std::string ReadProcessExecutablePath(NVTRACE_PID pid, const NvTrace_LinuxNamespaceId& pidNamespaceId)
     {
 #if defined(__linux__)
